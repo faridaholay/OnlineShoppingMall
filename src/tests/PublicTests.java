@@ -5,9 +5,11 @@ import static org.junit.Assert.*;
 import org.junit.Test;
 
 import shoppingmall.Product;
+import shoppingmall.Store;
 
 public class PublicTests 
 {
+	//Product Tests
 	@Test
 	public void testProductConstructor() 
 	{
@@ -62,7 +64,7 @@ public class PublicTests
 	}
 	
 	@Test
-	public void testToString()
+	public void testProductToString()
 	{
 		Product sneakers = new Product("Sneakers", 65.00, 10, "Burlington");
 		
@@ -70,5 +72,71 @@ public class PublicTests
 				+ "Quantity Available: 10\nStore: Burlington";
 		
 		assertEquals(expected, sneakers.toString());
+	}
+	
+	//Store Tests
+	@Test
+	public void testStoreConstructor()
+	{
+		Store store = new Store("Burlington");
+		
+		assertEquals("Burlington", store.getStoreName());
+		assertEquals("No products available", store.getInventory());
+	}
+	
+	@Test
+	public void testAddProduct()
+	{
+		Store store = new Store("Burlington");
+		Product sneakers = new Product("Sneakers", 65.00, 10, "Burlington");
+		
+		assertTrue(store.addProduct(sneakers));
+		assertEquals(sneakers, store.findProduct("Sneakers"));
+	}
+	
+	@Test
+	public void testInvalidAddProduct()
+	{
+		Store store = new Store("Burlington");
+		
+		assertFalse(store.addProduct(null));
+		
+		Product sneakers = new Product("Sneakers", 65.00, 10, "Macy's");
+		
+		assertFalse(store.addProduct(sneakers));
+		
+		assertEquals("No products available", store.getInventory());
+	}
+	
+	@Test
+	public void testFindProduct()
+	{
+		Store store = new Store("Burlington");
+		Product sneakers = new Product("Sneakers", 65.00, 10, "Burlington");
+		store.addProduct(sneakers);
+		
+		assertNull(store.findProduct("Fanny pack"));
+	}
+	
+	@Test
+	public void testGetInventory()
+	{
+		Store store = new Store("Burlington");
+		Product sneakers = new Product("Sneakers", 65.00, 10, "Burlington");
+		store.addProduct(sneakers);
+		String expected = "Inventory for Burlington\n\n" + sneakers.toString();
+		
+		assertEquals(expected, store.getInventory());
+	}
+	
+	@Test
+	public void testStoreToString()
+	{
+		Store store = new Store("Burlington");
+		Product sneakers = new Product("Sneakers", 65.00, 10, "Burlington");
+		store.addProduct(sneakers);
+		String expected = "Store: Burlington\nNumber of Products: 1";
+		
+		assertEquals(expected, store.toString());
 	}
 }
