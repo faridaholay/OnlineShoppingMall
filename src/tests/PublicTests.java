@@ -6,6 +6,7 @@ import org.junit.Test;
 
 import shoppingmall.Product;
 import shoppingmall.Store;
+import shoppingmall.ShoeStore;
 
 public class PublicTests 
 {
@@ -74,6 +75,8 @@ public class PublicTests
 		assertEquals(expected, sneakers.toString());
 	}
 	
+	
+	
 	//Store Tests
 	@Test
 	public void testStoreConstructor()
@@ -136,6 +139,63 @@ public class PublicTests
 		Product sneakers = new Product("Sneakers", 65.00, 10, "Burlington");
 		store.addProduct(sneakers);
 		String expected = "Store: Burlington\nNumber of Products: 1";
+		
+		assertEquals(expected, store.toString());
+	}
+	
+	
+	
+	//ShoeStore Tests
+	@Test
+	public void testShoeStoreConstructor()
+	{
+		ShoeStore store = new ShoeStore("Foot Locker", 20.0);
+		
+		assertEquals("Foot Locker", store.getStoreName());
+		assertEquals(20.0, store.getDiscountPercentage(), 0.001);
+		assertEquals("No products available", store.getInventory());
+	}
+	
+	@Test
+	public void testInvalidDiscountPercentage()
+	{
+		ShoeStore store1 = new ShoeStore("Foot Locker", -20.0);
+		
+		assertEquals(0.0, store1.getDiscountPercentage(), 0.001);
+		
+		ShoeStore store2 = new ShoeStore("Foot Locker", 120.0);
+		
+		assertEquals(0.0, store2.getDiscountPercentage(), 0.001);
+	}
+	
+	@Test
+	public void testGetDiscountedPrice()
+	{
+		ShoeStore store = new ShoeStore("Foot Locker", 20.0);
+		Product sneakers = new Product("Sneakers", 65.00, 10, "Foot Locker");
+		store.addProduct(sneakers);
+		
+		assertEquals(52.0, store.getDiscountedPrice("Sneakers"), 0.001);
+	}
+	
+	@Test
+	public void testInvalidGetDiscountedPrice()
+	{
+		ShoeStore store = new ShoeStore("Foot Locker", 20.0);
+		Product sneakers = new Product("Sneakers", 65.00, 10, "Foot Locker");
+		store.addProduct(sneakers);
+		
+		assertEquals(-1.0, store.getDiscountedPrice("Sandals"), 0.001);
+	}
+	
+	@Test
+	public void testShoeStoreToString()
+	{
+		ShoeStore store = new ShoeStore("Foot Locker", 20.0);
+		Product sneakers = new Product("Sneakers", 65.00, 10, "Foot Locker");
+		store.addProduct(sneakers);
+		String expected = "Store: Foot Locker\nNumber of Products: 1\n"
+				+ "Discount Percentage: 20.0%";
 		
 		assertEquals(expected, store.toString());
 	}
