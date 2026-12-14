@@ -7,6 +7,7 @@ import org.junit.Test;
 import shoppingmall.Product;
 import shoppingmall.Store;
 import shoppingmall.ShoeStore;
+import shoppingmall.JewelryStore;
 
 public class PublicTests 
 {
@@ -196,6 +197,59 @@ public class PublicTests
 		store.addProduct(sneakers);
 		String expected = "Store: Foot Locker\nNumber of Products: 1\n"
 				+ "Discount Percentage: 20.0%";
+		
+		assertEquals(expected, store.toString());
+	}
+	
+	
+	
+	//JewelryStore Tests
+	@Test
+	public void testJewelryStoreConstructor()
+	{
+		JewelryStore store = new JewelryStore("Pandora", 5.0);
+		
+		assertEquals("Pandora", store.getStoreName());
+		assertEquals(5.0, store.getGiftWrappingFee(), 0.001);
+		assertEquals("No products available", store.getInventory());
+	}
+	
+	@Test
+	public void testInvalidGiftWrappingFee()
+	{
+		JewelryStore store = new JewelryStore("Pandora", -5.0);
+		
+		assertEquals(0.0, store.getGiftWrappingFee(), 0.001);
+	}
+	
+	@Test
+	public void testGetGiftWrappedPrice()
+	{
+		JewelryStore store = new JewelryStore("Pandora", 5.0);
+		Product bracelet = new Product("Bracelet", 65.00, 10, "Pandora");
+		store.addProduct(bracelet);
+		
+		assertEquals(70.0, store.getGiftWrappedPrice("Bracelet"), 0.001);
+	}
+	
+	@Test
+	public void testInvalidGetGiftWrappedPrice()
+	{
+		JewelryStore store = new JewelryStore("Pandora", 5.0);
+		Product bracelet = new Product("Bracelet", 65.00, 10, "Pandora");
+		store.addProduct(bracelet);
+		
+		assertEquals(-1.0, store.getGiftWrappedPrice("Necklace"), 0.001);
+	}
+	
+	@Test
+	public void testJewelryStoreToString()
+	{
+		JewelryStore store = new JewelryStore("Pandora", 5.0);
+		Product bracelet = new Product("Bracelet", 65.00, 10, "Pandora");
+		store.addProduct(bracelet);
+		String expected = "Store: Pandora\nNumber of Products: 1\n"
+				+ "Gift Wrapping Fee: $5.0";
 		
 		assertEquals(expected, store.toString());
 	}

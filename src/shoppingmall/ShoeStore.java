@@ -28,7 +28,7 @@ public class ShoeStore extends Store
 		
 		if (temp == null)
 		{
-			return -1;
+			return -1.0;
 		}
 		else
 		{
