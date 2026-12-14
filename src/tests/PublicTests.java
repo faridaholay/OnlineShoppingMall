@@ -8,6 +8,7 @@ import shoppingmall.Product;
 import shoppingmall.Store;
 import shoppingmall.ShoeStore;
 import shoppingmall.JewelryStore;
+import shoppingmall.ClothingStore;
 
 public class PublicTests 
 {
@@ -250,6 +251,70 @@ public class PublicTests
 		store.addProduct(bracelet);
 		String expected = "Store: Pandora\nNumber of Products: 1\n"
 				+ "Gift Wrapping Fee: $5.0";
+		
+		assertEquals(expected, store.toString());
+	}
+	
+	
+	
+	//ClothingStore Tests
+	@Test
+	public void testClothingStoreConstructor()
+	{
+		ClothingStore store = new ClothingStore("H&M", 4.99, 50.0);
+		
+		assertEquals("H&M", store.getStoreName());
+		assertEquals(4.99, store.getShippingFee(0.0), 0.001);
+		assertEquals(50.0, store.getMinimumSpendingRequirement(), 0.001);
+		assertEquals("No products available", store.getInventory());
+	}
+	
+	@Test
+	public void testInvalidClothingStoreConstructor()
+	{
+		ClothingStore store1 = new ClothingStore("H&M", -4.99, 50.0);
+		ClothingStore store2 = new ClothingStore("H&M", 4.99, -50.0);
+		
+		assertEquals("H&M", store1.getStoreName());
+		assertEquals(0.0, store1.getShippingFee(0.0), 0.001);
+		assertEquals(50.0, store1.getMinimumSpendingRequirement(), 0.001);
+		assertEquals(0.0, store2.getMinimumSpendingRequirement(), 0.001);
+		assertEquals("No products available", store1.getInventory());
+	}
+	
+	@Test
+	public void testGetShippingFee()
+	{
+		ClothingStore store = new ClothingStore("H&M", 4.99, 50.0);
+		
+		assertEquals(4.99, store.getShippingFee(30.0), 0.001);
+	}
+	
+	@Test
+	public void testInvalidGetShippingFee()
+	{
+		ClothingStore store = new ClothingStore("H&M", 4.99, 50.0);
+		
+		assertEquals(-1.0, store.getShippingFee(-30.0), 0.001);
+	}
+	
+	@Test
+	public void testFreeShipping()
+	{
+		ClothingStore store = new ClothingStore("H&M", 4.99, 50.0);
+		
+		assertEquals(0.0, store.getShippingFee(50.0), 0.001);
+		assertEquals(0.0, store.getShippingFee(75.0), 0.001);
+	}
+	
+	@Test
+	public void testClothingStoreToString()
+	{
+		ClothingStore store = new ClothingStore("H&M", 4.99, 50.0);
+		Product jacket = new Product("Jacket", 65.00, 10, "H&M");
+		store.addProduct(jacket);
+		String expected = "Store: H&M\nNumber of Products: 1\n"
+				+ "Shipping Fee: $4.99\nMinimum Spending Requirement: $50.0";
 		
 		assertEquals(expected, store.toString());
 	}
