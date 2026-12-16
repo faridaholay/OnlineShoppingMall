@@ -9,6 +9,7 @@ import shoppingmall.Store;
 import shoppingmall.ShoeStore;
 import shoppingmall.JewelryStore;
 import shoppingmall.ClothingStore;
+import shoppingmall.ShoppingCart;
 
 public class PublicTests 
 {
@@ -317,5 +318,138 @@ public class PublicTests
 				+ "Shipping Fee: $4.99\nMinimum Spending Requirement: $50.0";
 		
 		assertEquals(expected, store.toString());
+	}
+	
+	
+	
+	//ShoppingCart Tests
+	@Test
+	public void testShoppingCartConstructor()
+	{
+		ShoppingCart cart = new ShoppingCart();
+		
+		assertEquals(0.0, cart.getSubtotal(), 0.001);
+		assertEquals("Shopping cart is empty", cart.toString());
+		assertEquals(0, cart.getCartQuantity(null));
+	}
+	
+	@Test
+	public void testAddToCart()
+	{
+		ShoppingCart cart = new ShoppingCart();
+		Product sneakers = new Product("Sneakers", 65.00, 10, "Foot Locker");
+		
+		assertTrue(cart.addToCart(sneakers, 2));
+		assertEquals(2, cart.getCartQuantity(sneakers));
+		assertEquals(130.0, cart.getSubtotal(), 0.001);
+		assertEquals(10, sneakers.getProductQuantity());
+	}
+	
+	@Test
+	public void testInvalidAddToCart()
+	{
+		ShoppingCart cart = new ShoppingCart();
+		Product sneakers = new Product("Sneakers", 65.00, 10, "Foot Locker");
+		
+		assertFalse(cart.addToCart(null, 2));
+		assertFalse(cart.addToCart(sneakers, 0));
+		assertFalse(cart.addToCart(sneakers, -2));
+		assertFalse(cart.addToCart(sneakers, 11));
+		assertTrue(cart.addToCart(sneakers, 7));
+		assertFalse(cart.addToCart(sneakers, 4));
+		assertEquals(7, cart.getCartQuantity(sneakers));
+		assertEquals(10, sneakers.getProductQuantity());
+	}
+	
+	@Test
+	public void testRemoveFromCart()
+	{
+		ShoppingCart cart = new ShoppingCart();
+		Product sneakers = new Product("Sneakers", 65.00, 10, "Foot Locker");
+		
+		assertTrue(cart.addToCart(sneakers, 5));
+		assertTrue(cart.removeFromCart(sneakers, 2));
+		assertEquals(3, cart.getCartQuantity(sneakers));
+		assertEquals(195.0, cart.getSubtotal(), 0.001);
+		assertEquals(10, sneakers.getProductQuantity());
+	}
+	
+	@Test
+	public void testInvalidRemoveFromCart()
+	{
+		ShoppingCart cart = new ShoppingCart();
+		Product sneakers = new Product("Sneakers", 65.00, 10, "Foot Locker");
+		Product bracelet = new Product("Bracelet", 65.00, 10, "Pandora");
+		cart.addToCart(sneakers, 5);
+		
+		assertFalse(cart.removeFromCart(null, 2));
+		assertFalse(cart.removeFromCart(sneakers, 0));
+		assertFalse(cart.removeFromCart(sneakers, -2));
+		assertFalse(cart.removeFromCart(bracelet, 1));
+		assertFalse(cart.removeFromCart(sneakers, 6));
+		assertEquals(5, cart.getCartQuantity(sneakers));
+		assertEquals(325.0, cart.getSubtotal(), 0.001);
+		assertEquals(10, sneakers.getProductQuantity());
+	}
+	
+	@Test
+	public void testRemoveEntireProduct()
+	{
+		ShoppingCart cart = new ShoppingCart();
+		Product sneakers = new Product("Sneakers", 65.00, 10, "Foot Locker");
+		
+		assertTrue(cart.addToCart(sneakers, 5));
+		assertTrue(cart.removeFromCart(sneakers, 5));
+		assertEquals(0, cart.getCartQuantity(sneakers));
+		assertEquals(0.0, cart.getSubtotal(), 0.001);
+		assertEquals("Shopping cart is empty", cart.toString());
+		assertEquals(10, sneakers.getProductQuantity());
+	}
+	
+	@Test
+	public void testAddExistingProduct()
+	{
+		ShoppingCart cart = new ShoppingCart();
+		Product sneakers = new Product("Sneakers", 65.00, 10, "Foot Locker");
+		
+		assertTrue(cart.addToCart(sneakers, 2));
+		assertTrue(cart.addToCart(sneakers, 3));
+		assertEquals(5, cart.getCartQuantity(sneakers));
+		assertEquals(325.0, cart.getSubtotal(), 0.001);
+		assertEquals(10, sneakers.getProductQuantity());
+	}
+	
+	@Test
+	public void testClearCart()
+	{
+		ShoppingCart cart = new ShoppingCart();
+		Product sneakers = new Product("Sneakers", 65.00, 10, "Foot Locker");
+		Product bracelet = new Product("Bracelet", 30.00, 10, "Pandora");
+		
+		assertTrue(cart.addToCart(sneakers, 2));
+		assertTrue(cart.addToCart(bracelet, 3));
+		assertEquals(220.0, cart.getSubtotal(), 0.001);
+		
+		cart.clearCart();
+		
+		assertEquals("Shopping cart is empty", cart.toString());
+		assertEquals(0, cart.getCartQuantity(sneakers));
+		assertEquals(0, cart.getCartQuantity(bracelet));
+		assertEquals(0.0, cart.getSubtotal(), 0.001);
+	}
+	
+	@Test
+	public void testShoppingCartToString()
+	{
+		ShoppingCart cart = new ShoppingCart();
+		
+		assertEquals("Shopping cart is empty", cart.toString());
+		
+		Product sneakers = new Product("Sneakers", 65.00, 10, "Foot Locker");
+		cart.addToCart(sneakers, 5);
+		String expected = "Shopping Cart\nSneakers - Quantity: 5 - Subtotal: "
+				+ "$325.0\nCart Subtotal: $325.0";
+		
+		assertEquals(expected, cart.toString());
 	}
 }
